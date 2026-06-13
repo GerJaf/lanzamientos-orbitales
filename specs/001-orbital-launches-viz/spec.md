@@ -29,9 +29,10 @@ X-axis — delivers standalone value with no other feature needed.
    showing one bar per year from 1957 to the current year, with labelled axes.
 2. **Given** the chart is displayed, **When** the user reads the page, **Then** the data
    source name and a direct link to the source are visible at all times.
-3. **Given** the data source is temporarily unavailable, **When** the page loads,
-   **Then** the chart displays using the most recently cached data, with a visible
-   "last updated" date so users know the data age.
+3. **Given** the data source is temporarily unavailable **at build time** (CI fetch
+   fails), **When** the CI job runs, **Then** la aplicación muestra los datos del
+   último rebuild exitoso (el JSON committeado) con la fecha de generación visible;
+   the CI job fails loudly and no new deploy is produced.
 
 ---
 
@@ -89,19 +90,23 @@ same dataset as the chart.
 - What happens when the current year has only partial data? The bar for the current year
   is visually distinguished (e.g., a different shade or a "(partial)" label) to prevent
   misleading year-over-year comparison.
-- What if the data source is unreachable at fetch time? The fetch script must fail loudly
-  with a visible error so stale data is never silently served without a warning.
+- What if the data source is unreachable at fetch time?
+  - **BUILD-TIME (CI)**: if the fetch fails, the CI job MUST fail loudly and NOT produce
+    a new deploy. The previous deployment remains live with its data. No browser-side
+    caching is involved.
+  - **RUNTIME (browser)**: no fallback applies because all data is served from the
+    committed static JSON.
 - What if a top-3 tie exists (two providers with identical count)? Ties are broken
   alphabetically; the tooltip shows a maximum of 3 entries.
-- What if the API returns duplicate entries for the same launch? The data pipeline must
-  deduplicate by launch identifier before aggregating counts.
+- What if the API returns duplicate entries for the same launch? See FR-015.
 
 ## Requirements *(mandatory)*
 
 ### Functional Requirements
 
 - **FR-001**: The application MUST display a chart showing total orbital launch attempts
-  per year from 1957 to the most recently available data.
+  per year from 1957 to the most recently available data, with an upper bound of 24 hours
+  of staleness (guaranteed nightly rebuild + redeploy).
 - **FR-002**: The chart MUST label the X-axis by year and the Y-axis by launch count,
   with units visible without additional interaction.
 - **FR-003**: The data source name and a direct link to the source MUST be visible on
@@ -122,9 +127,22 @@ same dataset as the chart.
 - **FR-010**: The application MUST contain no third-party analytics scripts, advertising
   pixels, or tracking cookies.
 - **FR-011**: All launch data MUST be fetchable and the full chart reproducible by
-  running a single documented command against the public data source, with no manual steps.
+  running the command `npm run data:fetch && npm run build`, which executes the script at
+  `scripts/fetch-launches.ts` and produces `data/launches.json` before the frontend
+  build — with no manual steps.
 - **FR-012**: The application MUST be usable on viewports at least 375 px wide without
   horizontal scrolling.
+- **FR-013**: The data pipeline MUST include only launches whose orbit classification in
+  Launch Library 2 is NOT 'Suborbital'. Specifically, launches where the
+  `mission.orbit.name` field (or equivalent) indicates a suborbital trajectory are
+  excluded.
+- **FR-014**: The page MUST display the data's last-updated date in YYYY-MM-DD format,
+  read from the `generatedAt` field of the committed dataset.
+- **FR-015**: The data pipeline MUST deduplicate launches by their unique Launch Library 2
+  identifier (field `id`) before aggregating counts.
+- **FR-016**: If the nightly CI job fails, the production deploy MUST remain intact and
+  the team MUST receive an alert (exact mechanism defined in the plan). A dataset that is
+  incomplete or empty MUST NEVER be deployed.
 
 ### Key Entities
 
@@ -136,6 +154,27 @@ same dataset as the chart.
   with individual counts.
 - **YearRange**: The active filter. Attributes: start year, end year. Defaults to
   full range (1957 – current year).
+
+### Data Contract
+
+The committed static JSON asset (`data/launches.json`) conforms to the following
+TypeScript types:
+
+```typescript
+type LaunchYearAggregate = {
+  year: number
+  totalLaunches: number
+  byCountry: Array<{ country: string; count: number }>  // ordenado desc, top 3 mantenido en cliente
+  byProvider: Array<{ provider: string; count: number }>
+  isPartial: boolean  // true solo para año actual
+}
+
+type Dataset = {
+  generatedAt: string  // ISO 8601 UTC
+  source: { name: string; url: string; apiVersion: string }
+  years: LaunchYearAggregate[]
+}
+```
 
 ## Success Criteria *(mandatory)*
 
