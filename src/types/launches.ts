@@ -35,7 +35,8 @@ export interface RawLaunch {
   net: string
   launch_service_provider: {
     name: string
-    country_code: string
+    /** null for some historic providers (e.g. Soviet Space Program); pipeline uses "Unknown" */
+    country_code: string | null
   } | null
   mission: {
     orbit: {

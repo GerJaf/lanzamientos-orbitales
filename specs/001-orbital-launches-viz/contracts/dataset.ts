@@ -36,7 +36,7 @@ export type Dataset = {
   generatedAt: string
   source: {
     name: string        // "Launch Library 2"
-    url: string         // "https://ll2.thespacedevs.com/api/2.3.0/"
+    url: string         // "https://ll.thespacedevs.com/2.3.0/" (see research.md D10)
     apiVersion: string  // "2.3.0"
   }
   /** Year records sorted ascending (years[0].year === 1957) */
@@ -52,7 +52,8 @@ export interface RawLaunch {
   net: string
   launch_service_provider: {
     name: string
-    country_code: string
+    /** null for some historic providers (e.g. Soviet Space Program) — pipeline maps to "Unknown" */
+    country_code: string | null
   } | null
   mission: {
     orbit: {

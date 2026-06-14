@@ -4,9 +4,11 @@
 
 ## Decision Log
 
-### D1 — Launch Library 2 API: Base URL and Endpoint
+### D1 — Launch Library 2 API: Base URL and Endpoint *(superseded by D10)*
 
-**Decision**: Use `https://ll2.thespacedevs.com/api/2.3.0/launches/` as the endpoint.
+**Decision**: ~~Use `https://ll2.thespacedevs.com/api/2.3.0/launches/` as the endpoint.~~
+**Superseded**: See D10. `ll2.thespacedevs.com` has served a self-signed certificate since
+2026-06-04; replaced by `ll.thespacedevs.com/2.3.0/` with valid TLS.
 
 **Rationale**: LL2 v2.3.0 is the current stable version. The `/launches/` endpoint
 returns all launch records with pagination.
@@ -176,8 +178,55 @@ convention for non-bundled tooling. Documented as a justified deviation from Con
 
 ### D9 — Recharts Version
 
-**Decision**: Recharts 2.x latest stable (compatible with React 18).
+**Decision**: Recharts 3.x (3.8.1 installed; compatible with React 19).
 
-**Rationale**: Recharts 2 is TypeScript-native, declarative, and well-suited for bar
-charts with custom tooltips. One charting library per constitution. Recharts 3.x (if
-released by implementation time) requires a separate compatibility check before adopting.
+**Rationale**: `npm install recharts` resolved to 3.8.1 — the current stable major.
+Recharts 3 added React 19 support and the core BarChart/XAxis/YAxis/Tooltip API is
+backwards-compatible with 2.x patterns used in the plan. One charting library per
+constitution.
+
+---
+
+### D10 — Endpoint Switch: ll2 → ll (TLS, 2026-06-14)
+
+**Decision**: Use `https://ll.thespacedevs.com/2.3.0/launches/` instead of
+`https://ll2.thespacedevs.com/api/2.3.0/launches/`.
+
+**Reason**: `ll2.thespacedevs.com` began serving a self-signed Kubernetes Ingress
+Controller placeholder certificate (`O=Acme Co, CN=Kubernetes Ingress Controller Fake
+Certificate`, issued 2026-06-04) after what appears to be a cert-manager misconfiguration.
+The certificate is not expired (valid until 2027-06-04) but is not CA-signed — it cannot
+be trusted under Constitution Principle I (public & verifiable data sources require
+traceable, trustworthy origins; TLS bypass breaks that chain of trust).
+
+**Alternatives considered**:
+- `NODE_TLS_REJECT_UNAUTHORIZED=0` — rejected; disabling TLS validation violates
+  Constitution Principle I. We cannot guarantee who is serving the data.
+- `api.thespacedevs.com` — also serves the Acme Co fake cert; rejected same reason.
+- Static dataset from GitHub — The Space Devs `Librarian-Resources` repo contains only
+  editorial process docs, no machine-readable launch data.
+- `lldev.thespacedevs.com` — valid cert (Google Trust Services WE1) but returns 404 on
+  all tested API paths; not production-usable.
+
+**Equivalence verified**:
+- DNS: both `ll2` and `ll` resolve to the same IP (`144.126.248.34`, DigitalOcean).
+- Response schema: identical `{count, next, previous, results[]}` envelope.
+- Field presence: `id`, `net`, `launch_service_provider.{name,country_code}`,
+  `mission.orbit.name` all confirmed present at `ll.thespacedevs.com/2.3.0/launches/`.
+- Pagination: `next` URLs in responses use `ll.thespacedevs.com` domain — loop works.
+
+**Certificate on `ll.thespacedevs.com`**:
+```
+subject=CN=thespacedevs.com
+issuer=C=US, O=Google Trust Services, CN=WE1
+notBefore=May 31 04:17:44 2026 GMT
+notAfter=Aug 29 05:16:03 2026 GMT
+```
+
+**Impact on code**: one constant change in `scripts/fetch-launches.ts`. Path drops the
+`/api/` prefix: `ll2.../api/2.3.0/` → `ll.../2.3.0/`. The `source.url` field in
+`data/launches.json` now points to `https://ll.thespacedevs.com/2.3.0/`.
+
+**Note on country_code nulls**: discovered during D10 verification — `country_code` is
+`null` for some historic providers (Soviet Space Program). The pipeline maps `null →
+"Unknown"` at aggregation time. See data-model.md Filter rules.

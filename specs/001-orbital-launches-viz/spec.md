@@ -195,9 +195,11 @@ type Dataset = {
 
 ## Assumptions
 
-- **Data source**: Launch Library 2 (The Space Devs, `https://thespacedevs.com/llapi`)
-  is the primary source. It provides orbital launch data without authentication for
-  reasonable request volumes.
+- **Data source**: Launch Library 2 (The Space Devs) is the primary source, accessed via
+  `https://ll.thespacedevs.com/2.3.0/launches/` (valid TLS, Google Trust Services). The
+  canonical domain `ll2.thespacedevs.com` has served a self-signed certificate since
+  2026-06-04 and is not used (see research.md D10). Data is available without
+  authentication for reasonable request volumes.
 - **"Country" definition**: Country refers to the nationality of the launch
   provider/operator (e.g., SpaceX → USA, Arianespace → France), not the launch site
   country or the payload owner's country.

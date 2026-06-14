@@ -15,7 +15,7 @@ interface RawLaunch {
   net: string                             // ISO 8601 UTC, e.g. "1957-10-04T19:28:34Z"
   launch_service_provider: {
     name: string                          // e.g. "SpaceX", "Roscosmos"
-    country_code: string                  // 2-letter ISO, e.g. "US", "RU"
+    country_code: string | null           // 2-letter ISO or null (Soviet-era programs)
   } | null
   mission: {
     orbit: {
@@ -25,10 +25,21 @@ interface RawLaunch {
 }
 ```
 
+**Field mapping** (endpoint: `https://ll.thespacedevs.com/2.3.0/launches/` — see research.md D10):
+
+| Pipeline need | LL2 field path | Notes |
+|---|---|---|
+| Deduplication key | `id` | String UUID |
+| Launch date | `net` | ISO 8601 UTC |
+| Provider name | `launch_service_provider.name` | Non-null when provider exists |
+| Country code | `launch_service_provider.country_code` | **Nullable** — `null` for some historic providers |
+| Orbit classification | `mission.orbit.name` | Nullable (null mission or null orbit) |
+
 **Filter rules applied in order**:
 1. Exclude if `launch_service_provider === null` (no provider attribution possible)
 2. Exclude if `mission?.orbit?.name === "Suborbital"` (FR-013)
-3. Deduplicate by `id` using a `Set<string>` before aggregation (FR-015)
+3. Deduplicate by `id` using a `Map<string, RawLaunch>` before aggregation (FR-015)
+4. **country_code null → aggregate under `"Unknown"`** — provider exists, launch is valid; do not exclude. Applies to Soviet Space Program and other historic programs with no country assignment in LL2.
 
 ---
 
