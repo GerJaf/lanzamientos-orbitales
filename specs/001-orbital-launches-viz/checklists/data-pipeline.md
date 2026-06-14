@@ -35,11 +35,12 @@ before implementation planning begins
   **Resolved**: Added FR-014 — page MUST display last-updated date in YYYY-MM-DD format
   read from `generatedAt`.
 
-- [ ] CHK005 — Are API rate-limit and pagination requirements defined for a full
+- [x] CHK005 — Are API rate-limit and pagination requirements defined for a full
   1957-to-present fetch (likely thousands of records across multiple pages)?
   [Completeness, Gap]
-  **Deferred to plan** — Detalle técnico: paginación, rate limits y endpoints exactos
-  se resuelven en plan.md.
+  **Resolved in research.md D3**: paginación offset-based con `limit=100` (~170 páginas),
+  delay de 500 ms entre páginas, backoff exponencial en 429; tiempo estimado ~5 min total.
+  Rate limit unauthenticated ≈ 10 req/15 s; headers `X-RateLimit-*` monitorizados.
 
 - [x] CHK006 — Is the structure and schema of the committed static JSON asset specified
   anywhere in the requirements — field names, nesting, encoding — so implementation
@@ -72,14 +73,16 @@ before implementation planning begins
 
 ## Dependencies & Assumptions
 
-- [ ] CHK010 — Are the Launch Library 2 API endpoint(s), query parameters, and response
+- [x] CHK010 — Are the Launch Library 2 API endpoint(s), query parameters, and response
   fields treated as documented assumptions (with a version/stability note), rather than
   left as implicit knowledge for the implementor to discover? [Completeness, Spec §Assumptions]
-  **Deferred to plan** — Detalle técnico: paginación, rate limits y endpoints exactos
-  se resuelven en plan.md.
+  **Resolved in research.md D1 + D2**: endpoint `https://ll2.thespacedevs.com/api/2.3.0/launches/`
+  v2.3.0; campos documentados: `id` (UUID), `net` (ISO 8601), `launch_service_provider.name`,
+  `launch_service_provider.country_code` (ISO 2-letter), `mission.orbit.name`; respuesta
+  paginada con envelope `{ count, next, previous, results[] }`.
 
 ## Notes
 
-- CHK005 y CHK010 están diferidos a plan.md por ser decisiones de implementación técnica
-  (endpoints, paginación, rate limits) que no pertenecen al spec de requisitos.
-- Todos los demás ítems están resueltos — el spec está listo para `/speckit-plan`.
+- Todos los ítems están resueltos — 10/10 completos.
+- CHK005 y CHK010 se resolvieron en `research.md` (D1, D2, D3) durante la fase de plan,
+  no en el spec de requisitos, lo cual es correcto: son decisiones de implementación técnica.

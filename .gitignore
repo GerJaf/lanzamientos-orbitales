@@ -1,6 +1,30 @@
-
 # Claude Code agent folder (may contain credentials)
 .claude/
 
-# Claude Code agent folder (may contain credentials)
-.claude/
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# TypeScript build info
+*.tsbuildinfo
