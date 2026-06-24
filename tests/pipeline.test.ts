@@ -69,6 +69,18 @@ describe('aggregate', () => {
     expect(year?.byProvider.map((p) => p.provider)).toEqual(['Alpha', 'Beta'])
   })
 
+  it('excludes future scheduled launches (net year beyond the current year)', () => {
+    const years = aggregate(
+      [
+        makeLaunch({ net: '2026-06-01T00:00:00Z' }),
+        makeLaunch({ net: '2030-01-01T00:00:00Z' }),
+        makeLaunch({ net: '2039-12-01T00:00:00Z' }),
+      ],
+      2026,
+    )
+    expect(years.map((y) => y.year)).toEqual([2026])
+  })
+
   it('aggregates a null country_code under "Unknown" rather than dropping the launch', () => {
     const [year] = aggregate(
       [makeLaunch({ net: '1961-01-01T00:00:00Z', launch_service_provider: { name: 'Soviet Space Program', country_code: null } })],

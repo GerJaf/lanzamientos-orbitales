@@ -213,6 +213,49 @@ async function fetchAllLaunches(): Promise<RawLaunch[]> {
   return all
 }
 
+// Fetches the newest `pages` pages (ordering=-net) and merges them — deduped by id —
+// into the existing checkpoint's launches, WITHOUT touching nextOffset/count so the
+// ascending full fetch can still resume later. Lets the app show recent launches
+// (including the in-progress current year) without waiting for the full ascending sweep.
+async function fetchRecentAndMerge(pages: number): Promise<void> {
+  const cp = loadCheckpoint()
+  const byId = new Map<string, RawLaunch>((cp?.launches ?? []).map((l) => [l.id, l]))
+  const before = byId.size
+
+  for (let page = 1; page <= pages; page++) {
+    const offset = (page - 1) * PAGE_LIMIT
+    const pageLabel = `recent page ${page}/${pages}`
+    console.log(`→ Requesting ${pageLabel} (offset ${offset}, newest first)…`)
+    const url = `${LL2_BASE_URL}/launches/?limit=${PAGE_LIMIT}&offset=${offset}&ordering=-net&format=json`
+
+    let data: LL2PageResponse
+    try {
+      data = await fetchPage(url, pageLabel)
+    } catch (err) {
+      if (err instanceof ThrottledError) {
+        console.warn(`\n⏸ Rate limit reached after merging ${byId.size - before} new record(s).`)
+        break
+      }
+      throw err
+    }
+
+    for (const raw of data.results.map(slim)) byId.set(raw.id, raw)
+    console.log(`  ✓ ${pageLabel}: +${data.results.length} (merged total ${byId.size})`)
+    if (data.results.length === 0) break
+    if (page < pages) await sleep(PAGE_DELAY_MS)
+  }
+
+  const merged = Array.from(byId.values())
+  // Preserve the ascending fetch's progress markers; only the launches set grows.
+  saveCheckpoint({
+    updatedAt: new Date().toISOString(),
+    count: cp?.count ?? null,
+    nextOffset: cp?.nextOffset ?? 0,
+    launches: merged,
+  })
+  console.log(`\n✓ Merged ${merged.length - before} recent record(s) into checkpoint (now ${merged.length}).`)
+}
+
 // ── Filter ────────────────────────────────────────────────────────────────────
 
 export function isOrbital(launch: RawLaunch): boolean {
@@ -246,6 +289,9 @@ export function aggregate(
 
   for (const launch of launches) {
     const year = new Date(launch.net).getUTCFullYear()
+    // Skip future scheduled launches (net year beyond the current year). They are planned,
+    // not flown, so counting them would put misleading bars past "present" (FR-008).
+    if (year > currentYear) continue
     if (!byYear.has(year)) {
       byYear.set(year, { totalLaunches: 0, byCountry: new Map(), byProvider: new Map() })
     }
@@ -279,6 +325,15 @@ export function aggregate(
 // ── Main ──────────────────────────────────────────────────────────────────────
 
 async function main(): Promise<void> {
+  // FETCH_RECENT_PAGES=N fetches the N newest pages (ordering=-net) and merges them into
+  // the checkpoint, then exits. Combined with the ascending progress already on disk, a
+  // following BUILD_FROM_CHECKPOINT run yields a dataset spanning 1957 → current year.
+  const recentPages = Number(process.env['FETCH_RECENT_PAGES'])
+  if (Number.isFinite(recentPages) && recentPages > 0) {
+    await fetchRecentAndMerge(recentPages)
+    return
+  }
+
   // BUILD_FROM_CHECKPOINT=1 builds data/launches.json from whatever is already in the
   // checkpoint, without hitting the API. Lets the UI develop against real (if partial)
   // data while the rate-limited full fetch is still accumulating. The checkpoint is left

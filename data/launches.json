@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-06-24T19:15:20.797Z",
+  "generatedAt": "2026-06-24T20:06:13.530Z",
   "source": {
     "name": "Launch Library 2",
     "url": "https://ll.thespacedevs.com/2.3.0/",
@@ -537,6 +537,494 @@
         }
       ],
       "isPartial": false
+    },
+    {
+      "year": 2023,
+      "totalLaunches": 159,
+      "byCountry": [
+        {
+          "country": "Unknown",
+          "count": 159
+        }
+      ],
+      "byProvider": [
+        {
+          "provider": "SpaceX",
+          "count": 71
+        },
+        {
+          "provider": "China Aerospace Science and Technology Corporation",
+          "count": 34
+        },
+        {
+          "provider": "Russian Federal Space Agency (ROSCOSMOS)",
+          "count": 8
+        },
+        {
+          "provider": "Galactic Energy",
+          "count": 6
+        },
+        {
+          "provider": "Rocket Lab",
+          "count": 6
+        },
+        {
+          "provider": "ExPace",
+          "count": 5
+        },
+        {
+          "provider": "Russian Space Forces",
+          "count": 5
+        },
+        {
+          "provider": "Indian Space Research Organization",
+          "count": 4
+        },
+        {
+          "provider": "National Aerospace Development Administration",
+          "count": 3
+        },
+        {
+          "provider": "United Launch Alliance",
+          "count": 3
+        },
+        {
+          "provider": "Arianespace",
+          "count": 2
+        },
+        {
+          "provider": "Firefly Aerospace",
+          "count": 2
+        },
+        {
+          "provider": "LandSpace",
+          "count": 2
+        },
+        {
+          "provider": "Agency for Defense Development",
+          "count": 1
+        },
+        {
+          "provider": "CAS Space",
+          "count": 1
+        },
+        {
+          "provider": "China Rocket Co. Ltd.",
+          "count": 1
+        },
+        {
+          "provider": "i-Space",
+          "count": 1
+        },
+        {
+          "provider": "Islamic Revolutionary Guard Corps Aerospace Force",
+          "count": 1
+        },
+        {
+          "provider": "Japan Aerospace Exploration Agency",
+          "count": 1
+        },
+        {
+          "provider": "Korea Aerospace Research Institute",
+          "count": 1
+        },
+        {
+          "provider": "Northrop Grumman Space Systems",
+          "count": 1
+        }
+      ],
+      "isPartial": false
+    },
+    {
+      "year": 2024,
+      "totalLaunches": 260,
+      "byCountry": [
+        {
+          "country": "Unknown",
+          "count": 260
+        }
+      ],
+      "byProvider": [
+        {
+          "provider": "SpaceX",
+          "count": 134
+        },
+        {
+          "provider": "China Aerospace Science and Technology Corporation",
+          "count": 49
+        },
+        {
+          "provider": "Rocket Lab",
+          "count": 14
+        },
+        {
+          "provider": "Russian Federal Space Agency (ROSCOSMOS)",
+          "count": 11
+        },
+        {
+          "provider": "ExPace",
+          "count": 5
+        },
+        {
+          "provider": "Galactic Energy",
+          "count": 5
+        },
+        {
+          "provider": "Indian Space Research Organization",
+          "count": 5
+        },
+        {
+          "provider": "Mitsubishi Heavy Industries",
+          "count": 5
+        },
+        {
+          "provider": "Russian Space Forces",
+          "count": 5
+        },
+        {
+          "provider": "United Launch Alliance",
+          "count": 5
+        },
+        {
+          "provider": "CAS Space",
+          "count": 4
+        },
+        {
+          "provider": "Arianespace",
+          "count": 2
+        },
+        {
+          "provider": "China Rocket Co. Ltd.",
+          "count": 2
+        },
+        {
+          "provider": "Iranian Space Agency",
+          "count": 2
+        },
+        {
+          "provider": "Islamic Revolutionary Guard Corps Aerospace Force",
+          "count": 2
+        },
+        {
+          "provider": "Space One",
+          "count": 2
+        },
+        {
+          "provider": "China National Space Administration",
+          "count": 1
+        },
+        {
+          "provider": "European Space Agency",
+          "count": 1
+        },
+        {
+          "provider": "Firefly Aerospace",
+          "count": 1
+        },
+        {
+          "provider": "i-Space",
+          "count": 1
+        },
+        {
+          "provider": "Khrunichev State Research and Production Space Center",
+          "count": 1
+        },
+        {
+          "provider": "LandSpace",
+          "count": 1
+        },
+        {
+          "provider": "National Aerospace Development Administration",
+          "count": 1
+        },
+        {
+          "provider": "Orienspace Technology",
+          "count": 1
+        }
+      ],
+      "isPartial": false
+    },
+    {
+      "year": 2025,
+      "totalLaunches": 324,
+      "byCountry": [
+        {
+          "country": "Unknown",
+          "count": 324
+        }
+      ],
+      "byProvider": [
+        {
+          "provider": "SpaceX",
+          "count": 165
+        },
+        {
+          "provider": "China Aerospace Science and Technology Corporation",
+          "count": 69
+        },
+        {
+          "provider": "Rocket Lab",
+          "count": 18
+        },
+        {
+          "provider": "Russian Federal Space Agency (ROSCOSMOS)",
+          "count": 9
+        },
+        {
+          "provider": "Russian Space Forces",
+          "count": 8
+        },
+        {
+          "provider": "Arianespace",
+          "count": 7
+        },
+        {
+          "provider": "Galactic Energy",
+          "count": 6
+        },
+        {
+          "provider": "United Launch Alliance",
+          "count": 6
+        },
+        {
+          "provider": "CAS Space",
+          "count": 5
+        },
+        {
+          "provider": "Indian Space Research Organization",
+          "count": 5
+        },
+        {
+          "provider": "China Rocket Co. Ltd.",
+          "count": 4
+        },
+        {
+          "provider": "ExPace",
+          "count": 4
+        },
+        {
+          "provider": "LandSpace",
+          "count": 3
+        },
+        {
+          "provider": "Mitsubishi Heavy Industries",
+          "count": 3
+        },
+        {
+          "provider": "Blue Origin",
+          "count": 2
+        },
+        {
+          "provider": "Firefly Aerospace",
+          "count": 1
+        },
+        {
+          "provider": "Gilmour Space Technologies",
+          "count": 1
+        },
+        {
+          "provider": "i-Space",
+          "count": 1
+        },
+        {
+          "provider": "Innospace",
+          "count": 1
+        },
+        {
+          "provider": "Isar Aerospace",
+          "count": 1
+        },
+        {
+          "provider": "Israel Aerospace Industries",
+          "count": 1
+        },
+        {
+          "provider": "Japan Aerospace Exploration Agency",
+          "count": 1
+        },
+        {
+          "provider": "Korea Aerospace Research Institute",
+          "count": 1
+        },
+        {
+          "provider": "Northrop Grumman Space Systems",
+          "count": 1
+        },
+        {
+          "provider": "Orienspace Technology",
+          "count": 1
+        }
+      ],
+      "isPartial": false
+    },
+    {
+      "year": 2026,
+      "totalLaunches": 318,
+      "byCountry": [
+        {
+          "country": "Unknown",
+          "count": 318
+        }
+      ],
+      "byProvider": [
+        {
+          "provider": "SpaceX",
+          "count": 132
+        },
+        {
+          "provider": "China Aerospace Science and Technology Corporation",
+          "count": 34
+        },
+        {
+          "provider": "Rocket Lab",
+          "count": 29
+        },
+        {
+          "provider": "United Launch Alliance",
+          "count": 28
+        },
+        {
+          "provider": "Indian Space Research Organization",
+          "count": 13
+        },
+        {
+          "provider": "Arianespace",
+          "count": 8
+        },
+        {
+          "provider": "Mitsubishi Heavy Industries",
+          "count": 7
+        },
+        {
+          "provider": "Russian Federal Space Agency (ROSCOSMOS)",
+          "count": 7
+        },
+        {
+          "provider": "Avio S.p.A",
+          "count": 5
+        },
+        {
+          "provider": "Russian Space Forces",
+          "count": 5
+        },
+        {
+          "provider": "CAS Space",
+          "count": 4
+        },
+        {
+          "provider": "China Rocket Co. Ltd.",
+          "count": 4
+        },
+        {
+          "provider": "Firefly Aerospace",
+          "count": 4
+        },
+        {
+          "provider": "Blue Origin",
+          "count": 3
+        },
+        {
+          "provider": "Galactic Energy",
+          "count": 3
+        },
+        {
+          "provider": "Isar Aerospace",
+          "count": 3
+        },
+        {
+          "provider": "ExPace",
+          "count": 2
+        },
+        {
+          "provider": "Innospace",
+          "count": 2
+        },
+        {
+          "provider": "LandSpace",
+          "count": 2
+        },
+        {
+          "provider": "Northrop Grumman Space Systems",
+          "count": 2
+        },
+        {
+          "provider": "Relativity Space",
+          "count": 2
+        },
+        {
+          "provider": "Unknown",
+          "count": 2
+        },
+        {
+          "provider": "Agency for Defense Development",
+          "count": 1
+        },
+        {
+          "provider": "Astra Space",
+          "count": 1
+        },
+        {
+          "provider": "Gilmour Space Technologies",
+          "count": 1
+        },
+        {
+          "provider": "i-Space",
+          "count": 1
+        },
+        {
+          "provider": "Japan Aerospace Exploration Agency",
+          "count": 1
+        },
+        {
+          "provider": "Khrunichev State Research and Production Space Center",
+          "count": 1
+        },
+        {
+          "provider": "Korea Aerospace Research Institute",
+          "count": 1
+        },
+        {
+          "provider": "Latitude",
+          "count": 1
+        },
+        {
+          "provider": "National Aeronautics and Space Administration",
+          "count": 1
+        },
+        {
+          "provider": "Orbex",
+          "count": 1
+        },
+        {
+          "provider": "Orienspace Technology",
+          "count": 1
+        },
+        {
+          "provider": "Payload Aerospace S.L.",
+          "count": 1
+        },
+        {
+          "provider": "Rocket Factory Augsburg",
+          "count": 1
+        },
+        {
+          "provider": "Skyroot Aerospace",
+          "count": 1
+        },
+        {
+          "provider": "Space One",
+          "count": 1
+        },
+        {
+          "provider": "Space Pioneer",
+          "count": 1
+        },
+        {
+          "provider": "Stoke Space",
+          "count": 1
+        }
+      ],
+      "isPartial": true
     }
   ]
 }

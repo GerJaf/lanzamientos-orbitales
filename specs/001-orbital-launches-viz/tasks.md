@@ -23,13 +23,13 @@ verificación independiente de cada historia.
 
 **Purpose**: Inicialización del proyecto y estructura de directorios
 
-- [ ] T001 Inicializar proyecto con `npm create vite@latest . -- --template react-ts` y verificar que arranca el servidor de desarrollo
-- [ ] T002 Configurar `tsconfig.json` con `strict: true`, `noUnusedLocals`, `noUnusedParameters`, `exactOptionalPropertyTypes`, `noImplicitReturns`, `noFallthroughCasesInSwitch`
-- [ ] T003 [P] Instalar y configurar Tailwind CSS 3: `tailwind.config.ts`, `postcss.config.js`, directiva `@tailwind` en `src/index.css`
-- [ ] T004 [P] Instalar Recharts 2 (`recharts`) y verificar compatibilidad con React 18
-- [ ] T005 [P] Instalar `tsx`; añadir scripts a `package.json`: `"data:fetch": "tsx scripts/fetch-launches.ts"`, `"type-check": "tsc --noEmit"`
-- [ ] T006 [P] Instalar Vitest y `@vitest/coverage-v8`; crear `vitest.config.ts` con `include: ['tests/**/*.test.ts']`
-- [ ] T007 Crear estructura de directorios: `src/components/`, `src/hooks/`, `src/types/`, `scripts/`, `data/`, `tests/`, `public/`
+- [x] T001 Inicializar proyecto con `npm create vite@latest . -- --template react-ts` y verificar que arranca el servidor de desarrollo
+- [x] T002 Configurar `tsconfig.json` con `strict: true`, `noUnusedLocals`, `noUnusedParameters`, `exactOptionalPropertyTypes`, `noImplicitReturns`, `noFallthroughCasesInSwitch`
+- [x] T003 [P] Instalar y configurar Tailwind CSS 3: `tailwind.config.ts`, `postcss.config.js`, directiva `@tailwind` en `src/index.css`
+- [x] T004 [P] Instalar Recharts 2 (`recharts`) y verificar compatibilidad con React 18
+- [x] T005 [P] Instalar `tsx`; añadir scripts a `package.json`: `"data:fetch": "tsx scripts/fetch-launches.ts"`, `"type-check": "tsc --noEmit"`
+- [x] T006 [P] Instalar Vitest y `@vitest/coverage-v8`; crear `vitest.config.ts` con `include: ['tests/**/*.test.ts']`
+- [x] T007 Crear estructura de directorios: `src/components/`, `src/hooks/`, `src/types/`, `scripts/`, `data/`, `tests/`, `public/`
 
 **Checkpoint**: `npm run dev` levanta en localhost:5173 sin errores TypeScript
 
@@ -42,13 +42,13 @@ cualquier historia de usuario. Todos los componentes React consumen `data/launch
 
 **⚠️ CRÍTICO**: Ninguna historia de usuario puede comenzar hasta completar esta fase.
 
-- [ ] T008 [P] Crear `src/types/launches.ts` re-exportando `Dataset`, `LaunchYearAggregate`, `RawLaunch`, `LL2PageResponse` desde `specs/001-orbital-launches-viz/contracts/dataset.ts` (copiar los tipos al árbol fuente)
-- [ ] T009 Crear `scripts/fetch-launches.ts`: importar tipos de `src/types/launches.ts`; definir constantes `LL2_BASE_URL = "https://ll2.thespacedevs.com/api/2.3.0/"`, `SOURCE_NAME`, `API_VERSION`; stub `main()` con `process.exit(0)`
-- [ ] T010 Implementar bucle de paginación en `scripts/fetch-launches.ts`: `GET /launches/?limit=100&offset=N&ordering=net`; seguir campo `next` hasta `null`; delay de 500 ms entre páginas; backoff exponencial en respuesta 429
-- [ ] T011 Añadir filtrado y deduplicación en `scripts/fetch-launches.ts`: excluir registros con `launch_service_provider === null`; excluir `mission?.orbit?.name === "Suborbital"` (FR-013); deduplicar por `id` con `Map<string, RawLaunch>` antes de agregar (FR-015)
-- [ ] T012 Implementar agregación en `scripts/fetch-launches.ts`: extraer año de `new Date(net).getUTCFullYear()`; acumular `totalLaunches`, `Map<country_code, count>`, `Map<provider_name, count>` por año; ordenar cada mapa desc por count + asc por nombre en empates
-- [ ] T013 Implementar escritura del JSON en `scripts/fetch-launches.ts`: construir `Dataset` con `generatedAt: new Date().toISOString()`, `source: { name, url, apiVersion }`, `years` ordenados asc; marcar `isPartial: true` solo para el año actual (FR-008); escribir `data/launches.json` con `fs.writeFileSync`; salir con código no-zero ante cualquier fallo (FR-016)
-- [ ] T014 Ejecutar `npm run data:fetch` y validar `data/launches.json`: primer año 1957, último año actual con `isPartial: true`, `generatedAt` en ISO 8601, `source.name === "Launch Library 2"`
+- [x] T008 [P] Crear `src/types/launches.ts` re-exportando `Dataset`, `LaunchYearAggregate`, `RawLaunch`, `LL2PageResponse` desde `specs/001-orbital-launches-viz/contracts/dataset.ts` (copiar los tipos al árbol fuente)
+- [x] T009 Crear `scripts/fetch-launches.ts`: importar tipos de `src/types/launches.ts`; definir constantes `LL2_BASE_URL = "https://ll2.thespacedevs.com/api/2.3.0/"`, `SOURCE_NAME`, `API_VERSION`; stub `main()` con `process.exit(0)`
+- [x] T010 Implementar bucle de paginación en `scripts/fetch-launches.ts`: `GET /launches/?limit=100&offset=N&ordering=net`; seguir campo `next` hasta `null`; delay de 500 ms entre páginas; backoff exponencial en respuesta 429
+- [x] T011 Añadir filtrado y deduplicación en `scripts/fetch-launches.ts`: excluir registros con `launch_service_provider === null`; excluir `mission?.orbit?.name === "Suborbital"` (FR-013); deduplicar por `id` con `Map<string, RawLaunch>` antes de agregar (FR-015)
+- [x] T012 Implementar agregación en `scripts/fetch-launches.ts`: extraer año de `new Date(net).getUTCFullYear()`; acumular `totalLaunches`, `Map<country_code, count>`, `Map<provider_name, count>` por año; ordenar cada mapa desc por count + asc por nombre en empates
+- [x] T013 Implementar escritura del JSON en `scripts/fetch-launches.ts`: construir `Dataset` con `generatedAt: new Date().toISOString()`, `source: { name, url, apiVersion }`, `years` ordenados asc; marcar `isPartial: true` solo para el año actual (FR-008); escribir `data/launches.json` con `fs.writeFileSync`; salir con código no-zero ante cualquier fallo (FR-016)
+- [x] T014 Ejecutar `npm run data:fetch` y validar `data/launches.json`: primer año 1957, último año actual con `isPartial: true`, `generatedAt` en ISO 8601, `source.name === "Launch Library 2"`
 
 **Checkpoint**: `data/launches.json` existe, cumple el schema `Dataset`, y el pipeline
 sale con código 0
@@ -66,11 +66,11 @@ barra por año desde 1957, eje Y con conteo, eje X con año, nombre de fuente + 
 visibles, y fecha de actualización en YYYY-MM-DD. La barra del año actual se distingue
 visualmente.
 
-- [ ] T015 [P] [US1] Crear `src/components/LaunchChart.tsx`: `<BarChart>` de Recharts con `<XAxis dataKey="year">`, `<YAxis>` con label "Lanzamientos", `<Bar dataKey="totalLaunches">`; prop `data: LaunchYearAggregate[]`; color de barra diferenciado cuando `isPartial === true` (FR-008)
-- [ ] T016 [P] [US1] Crear `src/components/Footer.tsx`: recibe `source: Dataset['source']` y `generatedAt: string`; renderiza nombre de fuente como enlace `<a href={source.url}>` (FR-003); muestra `generatedAt` formateado como `YYYY-MM-DD` (FR-014)
-- [ ] T017 [US1] Actualizar `src/App.tsx`: importar `data/launches.json` como asset estático tipado (`import dataset from '../data/launches.json' assert { type: 'json' }`); renderizar `<LaunchChart data={dataset.years} />` y `<Footer source={dataset.source} generatedAt={dataset.generatedAt} />`
-- [ ] T018 [US1] Aplicar layout Tailwind responsive en `src/App.tsx` y `src/components/LaunchChart.tsx`: contenedor `w-full`, chart con `min-w-0`, viewport mínimo 375 px sin scroll horizontal (FR-012); altura del chart proporcional en mobile
-- [ ] T019 [US1] Verificar manualmente los acceptance scenarios de US1 según `quickstart.md` Step 2: una barra por año 1957-presente, ejes etiquetados, enlace de fuente visible, barra del año actual distinguida, fecha de actualización visible
+- [x] T015 [P] [US1] Crear `src/components/LaunchChart.tsx`: `<BarChart>` de Recharts con `<XAxis dataKey="year">`, `<YAxis>` con label "Lanzamientos", `<Bar dataKey="totalLaunches">`; prop `data: LaunchYearAggregate[]`; color de barra diferenciado cuando `isPartial === true` (FR-008)
+- [x] T016 [P] [US1] Crear `src/components/Footer.tsx`: recibe `source: Dataset['source']` y `generatedAt: string`; renderiza nombre de fuente como enlace `<a href={source.url}>` (FR-003); muestra `generatedAt` formateado como `YYYY-MM-DD` (FR-014)
+- [x] T017 [US1] Actualizar `src/App.tsx`: importar `data/launches.json` como asset estático tipado (`import dataset from '../data/launches.json' assert { type: 'json' }`); renderizar `<LaunchChart data={dataset.years} />` y `<Footer source={dataset.source} generatedAt={dataset.generatedAt} />`
+- [x] T018 [US1] Aplicar layout Tailwind responsive en `src/App.tsx` y `src/components/LaunchChart.tsx`: contenedor `w-full`, chart con `min-w-0`, viewport mínimo 375 px sin scroll horizontal (FR-012); altura del chart proporcional en mobile
+- [x] T019 [US1] Verificar manualmente los acceptance scenarios de US1 según `quickstart.md` Step 2: una barra por año 1957-presente, ejes etiquetados, enlace de fuente visible, barra del año actual distinguida, fecha de actualización visible
 
 **Checkpoint**: US1 completamente funcional e independientemente testeable —
 MVP desplegable
@@ -86,11 +86,11 @@ el chart se actualiza inmediatamente con ejes re-escalados.
 muestra solo barras desde 2000 y el eje Y re-escala. Resetear restaura el rango completo.
 Fijar inicio = fin = 1969 muestra una sola barra sin errores.
 
-- [ ] T020 [P] [US2] Crear `src/hooks/useYearRange.ts`: estado `YearRange { start, end }`; valores iniciales derivados de `dataset.years[0].year` y `dataset.years.at(-1).year`; `setStart(n)` con validación `n <= end`; `setEnd(n)` con validación `n >= start`; `reset()` restaura valores iniciales
-- [ ] T021 [P] [US2] Crear `src/components/YearRangeSelector.tsx`: recibe `yearRange: YearRange`, `minYear: number`, `maxYear: number`, `onChange: (r: YearRange) => void`, `onReset: () => void`; renderiza dos `<input type="number">` con `min`/`max`; botón de reset; en mobile puede degradar a inputs en lugar de slider (Assumption §Mobile range selector)
-- [ ] T022 [P] [US2] Actualizar `src/components/LaunchChart.tsx`: añadir prop opcional `yearRange?: YearRange`; filtrar `data` con `year >= start && year <= end` antes de pasar al `<BarChart>`; el `<YAxis>` sin `domain` fijo para que Recharts auto-escale al rango visible
-- [ ] T023 [US2] Actualizar `src/App.tsx`: instanciar `useYearRange(dataset)`; renderizar `<YearRangeSelector>` conectado al hook; pasar `yearRange` a `<LaunchChart>` (depends on T020, T021, T022)
-- [ ] T024 [US2] Verificar manualmente los acceptance scenarios de US2 según `quickstart.md` Step 2: filtro a 2000-presente, reset a rango completo, rango de un solo año (start=end=1969)
+- [x] T020 [P] [US2] Crear `src/hooks/useYearRange.ts`: estado `YearRange { start, end }`; valores iniciales derivados de `dataset.years[0].year` y `dataset.years.at(-1).year`; `setStart(n)` con validación `n <= end`; `setEnd(n)` con validación `n >= start`; `reset()` restaura valores iniciales
+- [x] T021 [P] [US2] Crear `src/components/YearRangeSelector.tsx`: recibe `yearRange: YearRange`, `minYear: number`, `maxYear: number`, `onChange: (r: YearRange) => void`, `onReset: () => void`; renderiza dos `<input type="number">` con `min`/`max`; botón de reset; en mobile puede degradar a inputs en lugar de slider (Assumption §Mobile range selector)
+- [x] T022 [P] [US2] Actualizar `src/components/LaunchChart.tsx`: añadir prop opcional `yearRange?: YearRange`; filtrar `data` con `year >= start && year <= end` antes de pasar al `<BarChart>`; el `<YAxis>` sin `domain` fijo para que Recharts auto-escale al rango visible
+- [x] T023 [US2] Actualizar `src/App.tsx`: instanciar `useYearRange(dataset)`; renderizar `<YearRangeSelector>` conectado al hook; pasar `yearRange` a `<LaunchChart>` (depends on T020, T021, T022)
+- [x] T024 [US2] Verificar manualmente los acceptance scenarios de US2 según `quickstart.md` Step 2: filtro a 2000-presente, reset a rango completo, rango de un solo año (start=end=1969)
 
 **Checkpoint**: US1 y US2 funcionan independientemente; el filtro no rompe el chart base
 
@@ -105,9 +105,9 @@ top-3 países con conteo, top-3 proveedores con conteo — listo para citar.
 tres países (nombre + conteo), tres proveedores (nombre + conteo). Un año con < 3 países
 muestra solo los disponibles. Al salir el cursor el tooltip desaparece limpiamente.
 
-- [ ] T025 [P] [US3] Crear `src/components/ChartTooltip.tsx`: componente Recharts `CustomTooltip` con prop `payload`; extrae `LaunchYearAggregate` del payload; muestra año, `totalLaunches`, `byCountry.slice(0, 3)` (country + count), `byProvider.slice(0, 3)` (provider + count); no rellena con filas vacías si hay < 3 entradas (US3.2)
-- [ ] T026 [US3] Conectar `ChartTooltip` en `src/components/LaunchChart.tsx`: añadir `<Tooltip content={<ChartTooltip />} />` dentro del `<BarChart>`
-- [ ] T027 [US3] Verificar manualmente los acceptance scenarios de US3 según `quickstart.md` Step 2: tooltip en 1969, tooltip con < 3 países en años tempranos, tooltip desaparece al salir el cursor
+- [x] T025 [P] [US3] Crear `src/components/ChartTooltip.tsx`: componente Recharts `CustomTooltip` con prop `payload`; extrae `LaunchYearAggregate` del payload; muestra año, `totalLaunches`, `byCountry.slice(0, 3)` (country + count), `byProvider.slice(0, 3)` (provider + count); no rellena con filas vacías si hay < 3 entradas (US3.2)
+- [x] T026 [US3] Conectar `ChartTooltip` en `src/components/LaunchChart.tsx`: añadir `<Tooltip content={<ChartTooltip />} />` dentro del `<BarChart>`
+- [x] T027 [US3] Verificar manualmente los acceptance scenarios de US3 según `quickstart.md` Step 2: tooltip en 1969, tooltip con < 3 países en años tempranos, tooltip desaparece al salir el cursor
 
 **Checkpoint**: Las tres historias de usuario (US1 + US2 + US3) son funcionales
 e independientemente testeables
@@ -119,12 +119,12 @@ e independientemente testeables
 **Purpose**: Pipeline de CI nocturno, tests de pipeline, verificación de constitución
 y validación end-to-end.
 
-- [ ] T028 Crear `.github/workflows/nightly.yml`: cron `0 3 * * *` + `workflow_dispatch`; job `refresh-and-deploy` con pasos: `actions/checkout@v4`, `actions/setup-node@v4` (Node 20, cache npm), `npm ci`, `npm run data:fetch`, `npm run build`, `npx vercel --prod --token=${{ secrets.VERCEL_TOKEN }}` con env `VERCEL_ORG_ID` y `VERCEL_PROJECT_ID` (D6, D7 en research.md)
-- [ ] T029 Crear `vercel.json` con `{ "buildCommand": null, "outputDirectory": "dist" }` para deploy del `dist/` pre-construido en CI sin que Vercel re-ejecute el build
-- [ ] T030 [P] Escribir tests unitarios en `tests/pipeline.test.ts` con Vitest: (a) suborbital filter excluye `orbit.name === "Suborbital"`; (b) deduplicación elimina IDs repetidos; (c) `isPartial` es `true` solo para el año actual; (d) tie-breaking alfabético en byCountry/byProvider; (e) registros con `launch_service_provider === null` son excluidos
-- [ ] T031 [P] Ejecutar `npm run type-check` y corregir cualquier error TypeScript hasta obtener salida limpia (Constitution Principle IV)
-- [ ] T032 Ejecutar la validación completa de `quickstart.md` Steps 1-6: pipeline, chart manual, build de producción, bundle check, network isolation, CI failure simulation
-- [ ] T033 [P] Verificar FR-010 y SC-006: abrir `npx serve dist` en el browser, comprobar en DevTools Network que no hay requests a dominios de terceros tras la carga inicial
+- [x] T028 Crear `.github/workflows/nightly.yml`: cron `0 3 * * *` + `workflow_dispatch`; job `refresh-and-deploy` con pasos: `actions/checkout@v4`, `actions/setup-node@v4` (Node 20, cache npm), `npm ci`, `npm run data:fetch`, `npm run build`, `npx vercel --prod --token=${{ secrets.VERCEL_TOKEN }}` con env `VERCEL_ORG_ID` y `VERCEL_PROJECT_ID` (D6, D7 en research.md)
+- [x] T029 Crear `vercel.json` con `{ "buildCommand": null, "outputDirectory": "dist" }` para deploy del `dist/` pre-construido en CI sin que Vercel re-ejecute el build
+- [x] T030 [P] Escribir tests unitarios en `tests/pipeline.test.ts` con Vitest: (a) suborbital filter excluye `orbit.name === "Suborbital"`; (b) deduplicación elimina IDs repetidos; (c) `isPartial` es `true` solo para el año actual; (d) tie-breaking alfabético en byCountry/byProvider; (e) registros con `launch_service_provider === null` son excluidos
+- [x] T031 [P] Ejecutar `npm run type-check` y corregir cualquier error TypeScript hasta obtener salida limpia (Constitution Principle IV)
+- [x] T032 Ejecutar la validación completa de `quickstart.md` Steps 1-6: pipeline, chart manual, build de producción, bundle check, network isolation, CI failure simulation
+- [x] T033 [P] Verificar FR-010 y SC-006: abrir `npx serve dist` en el browser, comprobar en DevTools Network que no hay requests a dominios de terceros tras la carga inicial
 
 ---
 
