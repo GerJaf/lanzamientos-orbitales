@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-06-24T20:06:13.530Z",
+  "generatedAt": "2026-06-24T20:34:07.102Z",
   "source": {
     "name": "Launch Library 2",
     "url": "https://ll.thespacedevs.com/2.3.0/",
@@ -519,21 +519,525 @@
     },
     {
       "year": 1972,
-      "totalLaunches": 20,
+      "totalLaunches": 116,
       "byCountry": [
         {
           "country": "Unknown",
-          "count": 20
+          "count": 116
         }
       ],
       "byProvider": [
         {
           "provider": "Soviet Space Program",
-          "count": 11
+          "count": 80
         },
         {
           "provider": "United States Air Force",
-          "count": 9
+          "count": 27
+        },
+        {
+          "provider": "National Aeronautics and Space Administration",
+          "count": 7
+        },
+        {
+          "provider": "European Space Research Organisation",
+          "count": 1
+        },
+        {
+          "provider": "Institute of Space and Astronautical Science",
+          "count": 1
+        }
+      ],
+      "isPartial": false
+    },
+    {
+      "year": 1973,
+      "totalLaunches": 116,
+      "byCountry": [
+        {
+          "country": "Unknown",
+          "count": 116
+        }
+      ],
+      "byProvider": [
+        {
+          "provider": "Soviet Space Program",
+          "count": 89
+        },
+        {
+          "provider": "United States Air Force",
+          "count": 21
+        },
+        {
+          "provider": "National Aeronautics and Space Administration",
+          "count": 4
+        },
+        {
+          "provider": "National Center of Space Research",
+          "count": 1
+        },
+        {
+          "provider": "Seventh Ministry of Machine Building Industry",
+          "count": 1
+        }
+      ],
+      "isPartial": false
+    },
+    {
+      "year": 1974,
+      "totalLaunches": 113,
+      "byCountry": [
+        {
+          "country": "Unknown",
+          "count": 113
+        }
+      ],
+      "byProvider": [
+        {
+          "provider": "Soviet Space Program",
+          "count": 85
+        },
+        {
+          "provider": "United States Air Force",
+          "count": 17
+        },
+        {
+          "provider": "National Aeronautics and Space Administration",
+          "count": 3
+        },
+        {
+          "provider": "Lockheed Martin",
+          "count": 2
+        },
+        {
+          "provider": "Science and Engineering Research Council",
+          "count": 2
+        },
+        {
+          "provider": "Seventh Ministry of Machine Building Industry",
+          "count": 2
+        },
+        {
+          "provider": "Institute of Space and Astronautical Science",
+          "count": 1
+        },
+        {
+          "provider": "Italian Space Agency",
+          "count": 1
+        }
+      ],
+      "isPartial": false
+    },
+    {
+      "year": 1975,
+      "totalLaunches": 132,
+      "byCountry": [
+        {
+          "country": "Unknown",
+          "count": 132
+        }
+      ],
+      "byProvider": [
+        {
+          "provider": "Soviet Space Program",
+          "count": 93
+        },
+        {
+          "provider": "United States Air Force",
+          "count": 26
+        },
+        {
+          "provider": "National Aeronautics and Space Administration",
+          "count": 3
+        },
+        {
+          "provider": "National Center of Space Research",
+          "count": 3
+        },
+        {
+          "provider": "Seventh Ministry of Machine Building Industry",
+          "count": 3
+        },
+        {
+          "provider": "Lockheed Martin",
+          "count": 2
+        },
+        {
+          "provider": "Institute of Space and Astronautical Science",
+          "count": 1
+        },
+        {
+          "provider": "National Space Development Agency of Japan",
+          "count": 1
+        }
+      ],
+      "isPartial": false
+    },
+    {
+      "year": 1976,
+      "totalLaunches": 132,
+      "byCountry": [
+        {
+          "country": "Unknown",
+          "count": 132
+        }
+      ],
+      "byProvider": [
+        {
+          "provider": "Soviet Space Program",
+          "count": 101
+        },
+        {
+          "provider": "United States Air Force",
+          "count": 25
+        },
+        {
+          "provider": "Seventh Ministry of Machine Building Industry",
+          "count": 3
+        },
+        {
+          "provider": "Institute of Space and Astronautical Science",
+          "count": 1
+        },
+        {
+          "provider": "Lockheed Martin",
+          "count": 1
+        },
+        {
+          "provider": "National Space Development Agency of Japan",
+          "count": 1
+        }
+      ],
+      "isPartial": false
+    },
+    {
+      "year": 1977,
+      "totalLaunches": 130,
+      "byCountry": [
+        {
+          "country": "Unknown",
+          "count": 130
+        }
+      ],
+      "byProvider": [
+        {
+          "provider": "Soviet Space Program",
+          "count": 102
+        },
+        {
+          "provider": "United States Air Force",
+          "count": 24
+        },
+        {
+          "provider": "Lockheed Martin",
+          "count": 2
+        },
+        {
+          "provider": "Institute of Space and Astronautical Science",
+          "count": 1
+        },
+        {
+          "provider": "National Space Development Agency of Japan",
+          "count": 1
+        }
+      ],
+      "isPartial": false
+    },
+    {
+      "year": 1978,
+      "totalLaunches": 128,
+      "byCountry": [
+        {
+          "country": "Unknown",
+          "count": 128
+        }
+      ],
+      "byProvider": [
+        {
+          "provider": "Soviet Space Program",
+          "count": 91
+        },
+        {
+          "provider": "United States Air Force",
+          "count": 32
+        },
+        {
+          "provider": "Institute of Space and Astronautical Science",
+          "count": 2
+        },
+        {
+          "provider": "National Aeronautics and Space Administration",
+          "count": 1
+        },
+        {
+          "provider": "National Space Development Agency of Japan",
+          "count": 1
+        },
+        {
+          "provider": "Seventh Ministry of Machine Building Industry",
+          "count": 1
+        }
+      ],
+      "isPartial": false
+    },
+    {
+      "year": 1979,
+      "totalLaunches": 110,
+      "byCountry": [
+        {
+          "country": "Unknown",
+          "count": 110
+        }
+      ],
+      "byProvider": [
+        {
+          "provider": "Soviet Space Program",
+          "count": 89
+        },
+        {
+          "provider": "United States Air Force",
+          "count": 13
+        },
+        {
+          "provider": "National Aeronautics and Space Administration",
+          "count": 2
+        },
+        {
+          "provider": "European Space Agency",
+          "count": 1
+        },
+        {
+          "provider": "Indian Space Research Organization",
+          "count": 1
+        },
+        {
+          "provider": "Institute of Space and Astronautical Science",
+          "count": 1
+        },
+        {
+          "provider": "National Space Development Agency of Japan",
+          "count": 1
+        },
+        {
+          "provider": "Science and Engineering Research Council",
+          "count": 1
+        },
+        {
+          "provider": "Seventh Ministry of Machine Building Industry",
+          "count": 1
+        }
+      ],
+      "isPartial": false
+    },
+    {
+      "year": 1980,
+      "totalLaunches": 108,
+      "byCountry": [
+        {
+          "country": "Unknown",
+          "count": 108
+        }
+      ],
+      "byProvider": [
+        {
+          "provider": "Soviet Space Program",
+          "count": 89
+        },
+        {
+          "provider": "United States Air Force",
+          "count": 15
+        },
+        {
+          "provider": "Arianespace",
+          "count": 1
+        },
+        {
+          "provider": "Indian Space Research Organization",
+          "count": 1
+        },
+        {
+          "provider": "Institute of Space and Astronautical Science",
+          "count": 1
+        },
+        {
+          "provider": "National Space Development Agency of Japan",
+          "count": 1
+        }
+      ],
+      "isPartial": false
+    },
+    {
+      "year": 1981,
+      "totalLaunches": 126,
+      "byCountry": [
+        {
+          "country": "Unknown",
+          "count": 126
+        }
+      ],
+      "byProvider": [
+        {
+          "provider": "Soviet Space Program",
+          "count": 100
+        },
+        {
+          "provider": "United States Air Force",
+          "count": 16
+        },
+        {
+          "provider": "Arianespace",
+          "count": 2
+        },
+        {
+          "provider": "National Space Development Agency of Japan",
+          "count": 2
+        },
+        {
+          "provider": "Convair",
+          "count": 1
+        },
+        {
+          "provider": "Indian Space Research Organization",
+          "count": 1
+        },
+        {
+          "provider": "Institute of Space and Astronautical Science",
+          "count": 1
+        },
+        {
+          "provider": "National Aeronautics and Space Administration",
+          "count": 1
+        },
+        {
+          "provider": "Rockwell International",
+          "count": 1
+        },
+        {
+          "provider": "Seventh Ministry of Machine Building Industry",
+          "count": 1
+        }
+      ],
+      "isPartial": false
+    },
+    {
+      "year": 1982,
+      "totalLaunches": 129,
+      "byCountry": [
+        {
+          "country": "Unknown",
+          "count": 129
+        }
+      ],
+      "byProvider": [
+        {
+          "provider": "Soviet Space Program",
+          "count": 108
+        },
+        {
+          "provider": "United States Air Force",
+          "count": 15
+        },
+        {
+          "provider": "Rockwell International",
+          "count": 3
+        },
+        {
+          "provider": "Arianespace",
+          "count": 1
+        },
+        {
+          "provider": "Ministry of Space Industry",
+          "count": 1
+        },
+        {
+          "provider": "National Space Development Agency of Japan",
+          "count": 1
+        }
+      ],
+      "isPartial": false
+    },
+    {
+      "year": 1983,
+      "totalLaunches": 129,
+      "byCountry": [
+        {
+          "country": "Unknown",
+          "count": 129
+        }
+      ],
+      "byProvider": [
+        {
+          "provider": "Soviet Space Program",
+          "count": 100
+        },
+        {
+          "provider": "United States Air Force",
+          "count": 18
+        },
+        {
+          "provider": "Rockwell International",
+          "count": 4
+        },
+        {
+          "provider": "Arianespace",
+          "count": 2
+        },
+        {
+          "provider": "National Space Development Agency of Japan",
+          "count": 2
+        },
+        {
+          "provider": "Indian Space Research Organization",
+          "count": 1
+        },
+        {
+          "provider": "Institute of Space and Astronautical Science",
+          "count": 1
+        },
+        {
+          "provider": "Ministry of Space Industry",
+          "count": 1
+        }
+      ],
+      "isPartial": false
+    },
+    {
+      "year": 1984,
+      "totalLaunches": 50,
+      "byCountry": [
+        {
+          "country": "Unknown",
+          "count": 50
+        }
+      ],
+      "byProvider": [
+        {
+          "provider": "Soviet Space Program",
+          "count": 37
+        },
+        {
+          "provider": "United States Air Force",
+          "count": 5
+        },
+        {
+          "provider": "Arianespace",
+          "count": 2
+        },
+        {
+          "provider": "Lockheed Space Operations Company",
+          "count": 2
+        },
+        {
+          "provider": "Ministry of Space Industry",
+          "count": 2
+        },
+        {
+          "provider": "Institute of Space and Astronautical Science",
+          "count": 1
+        },
+        {
+          "provider": "National Space Development Agency of Japan",
+          "count": 1
         }
       ],
       "isPartial": false
