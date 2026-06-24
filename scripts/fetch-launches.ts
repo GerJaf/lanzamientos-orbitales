@@ -1,4 +1,4 @@
-import { writeFileSync } from 'node:fs'
+import { writeFileSync, readFileSync, existsSync, rmSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type { Dataset, LaunchYearAggregate, RawLaunch, LL2PageResponse } from '../src/types/launches.ts'
 
@@ -16,6 +16,61 @@ const REQUEST_TIMEOUT_MS = 15_000  // abort any single request that stalls past 
 const MAX_NET_RETRIES = 3           // retries for timeout / network errors
 const BACKOFF_MS = [1000, 2000, 4000] as const  // backoff per retry: 1s, 2s, 4s
 const OUTPUT_PATH = resolve(import.meta.dirname, '../data/launches.json')
+
+// The anonymous LL2 rate limit (~15 requests/hour) cannot fetch all ~80 pages in one run.
+// Instead of blocking for the full Retry-After window, we persist progress to a checkpoint
+// and exit cleanly; re-running the script resumes from the next un-fetched page. The
+// checkpoint stores only the slim fields the pipeline needs, keeping it small. See research.md D11.
+const CHECKPOINT_PATH = resolve(import.meta.dirname, '../data/.launches-checkpoint.json')
+
+// ── Checkpoint (resumable fetch state) ───────────────────────────────────────
+
+interface Checkpoint {
+  /** ISO timestamp of the most recent successful page in this checkpoint */
+  updatedAt: string
+  /** Total record count reported by the API; null until the first successful page */
+  count: number | null
+  /** Offset of the next page to fetch; `count` reached means the fetch is complete */
+  nextOffset: number
+  /** Slim launch records accumulated so far across all runs */
+  launches: RawLaunch[]
+}
+
+// Thrown when the API returns 429. Caught by fetchAllLaunches to checkpoint and stop.
+class ThrottledError extends Error {
+  readonly retryAfterSec: number
+  constructor(retryAfterSec: number) {
+    super(`throttled (retry after ${retryAfterSec}s)`)
+    this.name = 'ThrottledError'
+    this.retryAfterSec = retryAfterSec
+  }
+}
+
+function loadCheckpoint(): Checkpoint | null {
+  if (!existsSync(CHECKPOINT_PATH)) return null
+  try {
+    return JSON.parse(readFileSync(CHECKPOINT_PATH, 'utf-8')) as Checkpoint
+  } catch {
+    console.warn('  ⚠ checkpoint file is corrupt — ignoring and starting fresh')
+    return null
+  }
+}
+
+function saveCheckpoint(cp: Checkpoint): void {
+  writeFileSync(CHECKPOINT_PATH, JSON.stringify(cp), 'utf-8')
+}
+
+// Keep only the fields the pipeline consumes; drops the heavy rest of the LL2 payload
+// so the checkpoint (and re-reads of it) stay small across the ~80-page accumulation.
+function slim(raw: RawLaunch): RawLaunch {
+  const lsp = raw.launch_service_provider
+  return {
+    id: raw.id,
+    net: raw.net,
+    launch_service_provider: lsp === null ? null : { name: lsp.name, country_code: lsp.country_code ?? null },
+    mission: raw.mission == null ? null : { orbit: raw.mission.orbit == null ? null : { name: raw.mission.orbit.name } },
+  }
+}
 
 // ── Fetch with rate-limit handling ───────────────────────────────────────────
 
@@ -53,7 +108,6 @@ async function fetchPage(
   url: string,
   pageLabel: string,
   netAttempt = 1,
-  rateAttempt = 1,
 ): Promise<LL2PageResponse> {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS)
@@ -62,13 +116,10 @@ async function fetchPage(
     const res = await fetch(url, { signal: controller.signal })
 
     if (res.status === 429) {
-      // Respect Retry-After header; exponential backoff capped at 60s.
-      // Rate-limit retries are tracked separately and do not consume the network-retry budget.
-      const retryAfterSec = Number(res.headers.get('Retry-After') ?? 10)
-      const delay = Math.min(retryAfterSec * 1000 * 2 ** (rateAttempt - 1), 60_000)
-      console.warn(`  ${pageLabel}: rate limited (429). Retrying in ${delay / 1000}s (attempt ${rateAttempt})…`)
-      await sleep(delay)
-      return await fetchPage(url, pageLabel, netAttempt, rateAttempt + 1)
+      // The anonymous reset window is ~1 hour — far too long to block on. Surface it as a
+      // ThrottledError so the caller can checkpoint progress and exit for a later resume.
+      const retryAfterSec = Number(res.headers.get('Retry-After') ?? 3600)
+      throw new ThrottledError(retryAfterSec)
     }
 
     if (!res.ok) {
@@ -77,6 +128,9 @@ async function fetchPage(
 
     return (await res.json()) as LL2PageResponse
   } catch (err) {
+    // Throttling is not a failure — let the caller checkpoint and exit for a later resume.
+    if (err instanceof ThrottledError) throw err
+
     const reason = describeNetworkError(err)
 
     if (isRetryableNetworkError(err) && netAttempt <= MAX_NET_RETRIES) {
@@ -86,7 +140,7 @@ async function fetchPage(
           `Retry ${netAttempt}/${MAX_NET_RETRIES} in ${delay / 1000}s…`,
       )
       await sleep(delay)
-      return await fetchPage(url, pageLabel, netAttempt + 1, rateAttempt)
+      return await fetchPage(url, pageLabel, netAttempt + 1)
     }
 
     // Either a non-retryable error, or the retry budget is exhausted.
@@ -102,28 +156,57 @@ async function fetchPage(
 
 // ── Paginated fetch ───────────────────────────────────────────────────────────
 
+// Fetches every page via offset pagination, resuming from a checkpoint when present.
+// `ordering=net` ascending keeps historical pages stable across runs (new launches only
+// append at the end), so resuming by offset never skips or duplicates older records.
+// Returns the full slim record set when complete; on throttle it checkpoints and exits(0).
 async function fetchAllLaunches(): Promise<RawLaunch[]> {
-  const firstUrl = `${LL2_BASE_URL}/launches/?limit=${PAGE_LIMIT}&offset=0&ordering=net`
-  let nextUrl: string | null = firstUrl
-  const all: RawLaunch[] = []
-  let page = 1
-  let totalPages = '?'  // unknown until the first response reports `count`
+  const cp = loadCheckpoint()
+  const all: RawLaunch[] = cp?.launches ?? []
+  let offset = cp?.nextOffset ?? 0
+  let count = cp?.count ?? Infinity  // unknown until the first response reports it
 
-  while (nextUrl !== null) {
+  if (cp) {
+    console.log(
+      `↻ Resuming from checkpoint: ${all.length} records already fetched, next offset ${offset}/${cp.count}`,
+    )
+  }
+
+  while (offset < count) {
+    const totalPages = count === Infinity ? '?' : String(Math.max(1, Math.ceil(count / PAGE_LIMIT)))
+    const page = Math.floor(offset / PAGE_LIMIT) + 1
     const pageLabel = `page ${page}/${totalPages}`
-    console.log(`→ Requesting ${pageLabel}…`)
+    console.log(`→ Requesting ${pageLabel} (offset ${offset})…`)
 
-    const data = await fetchPage(nextUrl, pageLabel)
-    all.push(...data.results)
+    const url = `${LL2_BASE_URL}/launches/?limit=${PAGE_LIMIT}&offset=${offset}&ordering=net&format=json`
 
-    if (totalPages === '?') {
-      totalPages = String(Math.max(1, Math.ceil(data.count / PAGE_LIMIT)))
+    let data: LL2PageResponse
+    try {
+      data = await fetchPage(url, pageLabel)
+    } catch (err) {
+      if (err instanceof ThrottledError) {
+        // count stays null if we were throttled before any page succeeded, so a resume
+        // doesn't mistake "0 known total" for "fetch complete".
+        saveCheckpoint({ updatedAt: new Date().toISOString(), count: count === Infinity ? null : count, nextOffset: offset, launches: all })
+        const mins = Math.ceil(err.retryAfterSec / 60)
+        console.warn(`\n⏸ Rate limit reached. Progress saved: ${all.length}${count === Infinity ? '' : `/${count}`} records.`)
+        console.warn(`  Re-run \`npm run data:fetch\` in ~${mins} min to continue where it left off.`)
+        process.exit(0)
+      }
+      throw err
     }
-    console.log(`  ✓ Page ${page}/${totalPages}: +${data.results.length} records (total ${all.length}/${data.count})`)
 
-    nextUrl = data.next
-    page++
-    if (nextUrl !== null) await sleep(PAGE_DELAY_MS)
+    all.push(...data.results.map(slim))
+    count = data.count
+    offset += PAGE_LIMIT
+    console.log(`  ✓ ${pageLabel}: +${data.results.length} records (total ${all.length}/${count})`)
+
+    if (data.results.length === 0) break  // safety net against an unexpected empty page
+
+    // Persist after every page so an abrupt kill (not just a clean 429) loses nothing.
+    saveCheckpoint({ updatedAt: new Date().toISOString(), count, nextOffset: offset, launches: all })
+
+    if (offset < count) await sleep(PAGE_DELAY_MS)
   }
 
   return all
@@ -225,6 +308,10 @@ async function main(): Promise<void> {
   }
 
   writeFileSync(OUTPUT_PATH, JSON.stringify(dataset, null, 2), 'utf-8')
+
+  // The fetch completed end-to-end, so the resume checkpoint is no longer needed.
+  if (existsSync(CHECKPOINT_PATH)) rmSync(CHECKPOINT_PATH)
+
   console.log(`\n✓ ${years.length} year records written to data/launches.json`)
   console.log(`  generatedAt: ${dataset.generatedAt}`)
   console.log(`  Years: ${years[0]?.year} – ${years.at(-1)?.year}`)
