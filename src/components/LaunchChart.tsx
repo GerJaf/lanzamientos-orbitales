@@ -1,6 +1,7 @@
-import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, XAxis, YAxis } from 'recharts'
+import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import type { LaunchYearAggregate } from '../types/launches.ts'
 import type { YearRange } from '../hooks/useYearRange.ts'
+import { ChartTooltip } from './ChartTooltip.tsx'
 
 // Distinct fills so the in-progress current year reads as "not yet complete" (FR-008).
 const BAR_COLOR = '#38bdf8' // sky-400 — completed years
@@ -42,6 +43,7 @@ export function LaunchChart({ data, yearRange }: LaunchChartProps) {
             style: { textAnchor: 'middle' },
           }}
         />
+        <Tooltip content={<ChartTooltip />} cursor={{ fill: '#1e293b', fillOpacity: 0.4 }} />
         <Bar dataKey="totalLaunches" isAnimationActive={false}>
           {visible.map((entry) => (
             <Cell key={entry.year} fill={entry.isPartial ? PARTIAL_BAR_COLOR : BAR_COLOR} />
