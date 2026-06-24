@@ -1,0 +1,33 @@
+name: Nightly data refresh & deploy
+
+on:
+  schedule:
+    # 03:00 UTC daily — refresh launch data and redeploy (D6).
+    - cron: '0 3 * * *'
+  workflow_dispatch: {}
+
+jobs:
+  refresh-and-deploy:
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Fetch latest launch data
+        run: npm run data:fetch
+
+      - name: Build static site
+        run: npm run build
+
+      - name: Deploy dist/ to Vercel (production)
+        run: npx vercel --prod --token=${{ secrets.VERCEL_TOKEN }}

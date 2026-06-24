@@ -1,5 +1,6 @@
 import { writeFileSync, readFileSync, existsSync, rmSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import type { Dataset, LaunchYearAggregate, RawLaunch, LL2PageResponse } from '../src/types/launches.ts'
 
 // ── Constants ────────────────────────────────────────────────────────────────
@@ -214,7 +215,7 @@ async function fetchAllLaunches(): Promise<RawLaunch[]> {
 
 // ── Filter ────────────────────────────────────────────────────────────────────
 
-function isOrbital(launch: RawLaunch): boolean {
+export function isOrbital(launch: RawLaunch): boolean {
   if (launch.launch_service_provider === null) return false
   const orbitName = launch.mission?.orbit?.name
   if (orbitName === 'Suborbital') return false
@@ -223,7 +224,7 @@ function isOrbital(launch: RawLaunch): boolean {
 
 // ── Deduplicate ────────────────────────────────────────────────────────────────
 
-function deduplicate(launches: RawLaunch[]): RawLaunch[] {
+export function deduplicate(launches: RawLaunch[]): RawLaunch[] {
   const seen = new Map<string, RawLaunch>()
   for (const launch of launches) {
     seen.set(launch.id, launch)
@@ -233,8 +234,10 @@ function deduplicate(launches: RawLaunch[]): RawLaunch[] {
 
 // ── Aggregate ─────────────────────────────────────────────────────────────────
 
-function aggregate(launches: RawLaunch[]): LaunchYearAggregate[] {
-  const currentYear = new Date().getUTCFullYear()
+export function aggregate(
+  launches: RawLaunch[],
+  currentYear = new Date().getUTCFullYear(),
+): LaunchYearAggregate[] {
   const byYear = new Map<number, {
     totalLaunches: number
     byCountry: Map<string, number>
@@ -331,4 +334,8 @@ async function main(): Promise<void> {
   console.log(`  Years: ${years[0]?.year} – ${years.at(-1)?.year}`)
 }
 
-main()
+// Run the fetch only when executed directly (npm run data:fetch), not when the
+// pure functions above are imported by the test suite.
+if (process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  void main()
+}
