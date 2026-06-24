@@ -276,14 +276,27 @@ function aggregate(launches: RawLaunch[]): LaunchYearAggregate[] {
 // ── Main ──────────────────────────────────────────────────────────────────────
 
 async function main(): Promise<void> {
-  console.log('Fetching launches from Launch Library 2…')
-
+  // BUILD_FROM_CHECKPOINT=1 builds data/launches.json from whatever is already in the
+  // checkpoint, without hitting the API. Lets the UI develop against real (if partial)
+  // data while the rate-limited full fetch is still accumulating. The checkpoint is left
+  // intact so a later full fetch still completes and overwrites the dataset.
   let rawLaunches: RawLaunch[]
-  try {
-    rawLaunches = await fetchAllLaunches()
-  } catch (err) {
-    console.error('FATAL: fetch failed:', err)
-    process.exit(1)
+  if (process.env['BUILD_FROM_CHECKPOINT']) {
+    const cp = loadCheckpoint()
+    if (cp === null || cp.launches.length === 0) {
+      console.error('FATAL: BUILD_FROM_CHECKPOINT set but no checkpoint data found')
+      process.exit(1)
+    }
+    console.log(`Building dataset from checkpoint: ${cp.launches.length} records (partial fetch)…`)
+    rawLaunches = cp.launches
+  } else {
+    console.log('Fetching launches from Launch Library 2…')
+    try {
+      rawLaunches = await fetchAllLaunches()
+    } catch (err) {
+      console.error('FATAL: fetch failed:', err)
+      process.exit(1)
+    }
   }
 
   const deduped = deduplicate(rawLaunches)
@@ -310,7 +323,8 @@ async function main(): Promise<void> {
   writeFileSync(OUTPUT_PATH, JSON.stringify(dataset, null, 2), 'utf-8')
 
   // The fetch completed end-to-end, so the resume checkpoint is no longer needed.
-  if (existsSync(CHECKPOINT_PATH)) rmSync(CHECKPOINT_PATH)
+  // In BUILD_FROM_CHECKPOINT mode we keep it so the remaining pages can still be fetched.
+  if (!process.env['BUILD_FROM_CHECKPOINT'] && existsSync(CHECKPOINT_PATH)) rmSync(CHECKPOINT_PATH)
 
   console.log(`\n✓ ${years.length} year records written to data/launches.json`)
   console.log(`  generatedAt: ${dataset.generatedAt}`)

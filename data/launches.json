@@ -1,0 +1,542 @@
+{
+  "generatedAt": "2026-06-24T19:15:20.797Z",
+  "source": {
+    "name": "Launch Library 2",
+    "url": "https://ll.thespacedevs.com/2.3.0/",
+    "apiVersion": "2.3.0"
+  },
+  "years": [
+    {
+      "year": 1957,
+      "totalLaunches": 3,
+      "byCountry": [
+        {
+          "country": "Unknown",
+          "count": 3
+        }
+      ],
+      "byProvider": [
+        {
+          "provider": "Soviet Space Program",
+          "count": 2
+        },
+        {
+          "provider": "US Navy",
+          "count": 1
+        }
+      ],
+      "isPartial": false
+    },
+    {
+      "year": 1958,
+      "totalLaunches": 28,
+      "byCountry": [
+        {
+          "country": "Unknown",
+          "count": 28
+        }
+      ],
+      "byProvider": [
+        {
+          "provider": "US Navy",
+          "count": 12
+        },
+        {
+          "provider": "Army Ballistic Missile Agency",
+          "count": 9
+        },
+        {
+          "provider": "Soviet Space Program",
+          "count": 5
+        },
+        {
+          "provider": "National Aeronautics and Space Administration",
+          "count": 1
+        },
+        {
+          "provider": "US Army",
+          "count": 1
+        }
+      ],
+      "isPartial": false
+    },
+    {
+      "year": 1959,
+      "totalLaunches": 23,
+      "byCountry": [
+        {
+          "country": "Unknown",
+          "count": 23
+        }
+      ],
+      "byProvider": [
+        {
+          "provider": "United States Air Force",
+          "count": 11
+        },
+        {
+          "provider": "National Aeronautics and Space Administration",
+          "count": 4
+        },
+        {
+          "provider": "Soviet Space Program",
+          "count": 4
+        },
+        {
+          "provider": "US Navy",
+          "count": 4
+        }
+      ],
+      "isPartial": false
+    },
+    {
+      "year": 1960,
+      "totalLaunches": 39,
+      "byCountry": [
+        {
+          "country": "Unknown",
+          "count": 39
+        }
+      ],
+      "byProvider": [
+        {
+          "provider": "United States Air Force",
+          "count": 26
+        },
+        {
+          "provider": "Soviet Space Program",
+          "count": 9
+        },
+        {
+          "provider": "National Aeronautics and Space Administration",
+          "count": 4
+        }
+      ],
+      "isPartial": false
+    },
+    {
+      "year": 1961,
+      "totalLaunches": 49,
+      "byCountry": [
+        {
+          "country": "Unknown",
+          "count": 49
+        }
+      ],
+      "byProvider": [
+        {
+          "provider": "United States Air Force",
+          "count": 31
+        },
+        {
+          "provider": "Soviet Space Program",
+          "count": 7
+        },
+        {
+          "provider": "National Aeronautics and Space Administration",
+          "count": 6
+        },
+        {
+          "provider": "Army Ballistic Missile Agency",
+          "count": 3
+        },
+        {
+          "provider": "Strategic Rocket Forces",
+          "count": 2
+        }
+      ],
+      "isPartial": false
+    },
+    {
+      "year": 1962,
+      "totalLaunches": 82,
+      "byCountry": [
+        {
+          "country": "Unknown",
+          "count": 82
+        }
+      ],
+      "byProvider": [
+        {
+          "provider": "United States Air Force",
+          "count": 54
+        },
+        {
+          "provider": "Soviet Space Program",
+          "count": 22
+        },
+        {
+          "provider": "National Aeronautics and Space Administration",
+          "count": 5
+        },
+        {
+          "provider": "US Navy",
+          "count": 1
+        }
+      ],
+      "isPartial": false
+    },
+    {
+      "year": 1963,
+      "totalLaunches": 69,
+      "byCountry": [
+        {
+          "country": "Unknown",
+          "count": 69
+        }
+      ],
+      "byProvider": [
+        {
+          "provider": "United States Air Force",
+          "count": 44
+        },
+        {
+          "provider": "Soviet Space Program",
+          "count": 23
+        },
+        {
+          "provider": "National Aeronautics and Space Administration",
+          "count": 2
+        }
+      ],
+      "isPartial": false
+    },
+    {
+      "year": 1964,
+      "totalLaunches": 100,
+      "byCountry": [
+        {
+          "country": "Unknown",
+          "count": 100
+        }
+      ],
+      "byProvider": [
+        {
+          "provider": "United States Air Force",
+          "count": 55
+        },
+        {
+          "provider": "Soviet Space Program",
+          "count": 36
+        },
+        {
+          "provider": "National Aeronautics and Space Administration",
+          "count": 7
+        },
+        {
+          "provider": "National Research Council",
+          "count": 1
+        },
+        {
+          "provider": "Science and Engineering Research Council",
+          "count": 1
+        }
+      ],
+      "isPartial": false
+    },
+    {
+      "year": 1965,
+      "totalLaunches": 124,
+      "byCountry": [
+        {
+          "country": "Unknown",
+          "count": 124
+        }
+      ],
+      "byProvider": [
+        {
+          "provider": "United States Air Force",
+          "count": 58
+        },
+        {
+          "provider": "Soviet Space Program",
+          "count": 53
+        },
+        {
+          "provider": "National Aeronautics and Space Administration",
+          "count": 11
+        },
+        {
+          "provider": "National Center of Space Research",
+          "count": 2
+        }
+      ],
+      "isPartial": false
+    },
+    {
+      "year": 1966,
+      "totalLaunches": 131,
+      "byCountry": [
+        {
+          "country": "Unknown",
+          "count": 131
+        }
+      ],
+      "byProvider": [
+        {
+          "provider": "United States Air Force",
+          "count": 71
+        },
+        {
+          "provider": "Soviet Space Program",
+          "count": 51
+        },
+        {
+          "provider": "National Aeronautics and Space Administration",
+          "count": 6
+        },
+        {
+          "provider": "Institute of Space and Astronautical Science",
+          "count": 2
+        },
+        {
+          "provider": "National Center of Space Research",
+          "count": 1
+        }
+      ],
+      "isPartial": false
+    },
+    {
+      "year": 1967,
+      "totalLaunches": 140,
+      "byCountry": [
+        {
+          "country": "Unknown",
+          "count": 140
+        }
+      ],
+      "byProvider": [
+        {
+          "provider": "Soviet Space Program",
+          "count": 74
+        },
+        {
+          "provider": "United States Air Force",
+          "count": 57
+        },
+        {
+          "provider": "National Aeronautics and Space Administration",
+          "count": 2
+        },
+        {
+          "provider": "National Center of Space Research",
+          "count": 2
+        },
+        {
+          "provider": "European Space Research Organisation",
+          "count": 1
+        },
+        {
+          "provider": "Institute of Space and Astronautical Science",
+          "count": 1
+        },
+        {
+          "provider": "National Research Council",
+          "count": 1
+        },
+        {
+          "provider": "Science and Engineering Research Council",
+          "count": 1
+        },
+        {
+          "provider": "Weapons Research Establishment",
+          "count": 1
+        }
+      ],
+      "isPartial": false
+    },
+    {
+      "year": 1968,
+      "totalLaunches": 131,
+      "byCountry": [
+        {
+          "country": "Unknown",
+          "count": 131
+        }
+      ],
+      "byProvider": [
+        {
+          "provider": "Soviet Space Program",
+          "count": 82
+        },
+        {
+          "provider": "United States Air Force",
+          "count": 40
+        },
+        {
+          "provider": "National Aeronautics and Space Administration",
+          "count": 6
+        },
+        {
+          "provider": "European Space Research Organisation",
+          "count": 2
+        },
+        {
+          "provider": "European Launcher Development Organisation",
+          "count": 1
+        }
+      ],
+      "isPartial": false
+    },
+    {
+      "year": 1969,
+      "totalLaunches": 127,
+      "byCountry": [
+        {
+          "country": "Unknown",
+          "count": 127
+        }
+      ],
+      "byProvider": [
+        {
+          "provider": "Soviet Space Program",
+          "count": 82
+        },
+        {
+          "provider": "United States Air Force",
+          "count": 35
+        },
+        {
+          "provider": "National Aeronautics and Space Administration",
+          "count": 6
+        },
+        {
+          "provider": "European Launcher Development Organisation",
+          "count": 1
+        },
+        {
+          "provider": "European Space Research Organisation",
+          "count": 1
+        },
+        {
+          "provider": "German Aerospace Center",
+          "count": 1
+        },
+        {
+          "provider": "Institute of Space and Astronautical Science",
+          "count": 1
+        }
+      ],
+      "isPartial": false
+    },
+    {
+      "year": 1970,
+      "totalLaunches": 125,
+      "byCountry": [
+        {
+          "country": "Unknown",
+          "count": 125
+        }
+      ],
+      "byProvider": [
+        {
+          "provider": "Soviet Space Program",
+          "count": 88
+        },
+        {
+          "provider": "United States Air Force",
+          "count": 27
+        },
+        {
+          "provider": "National Aeronautics and Space Administration",
+          "count": 3
+        },
+        {
+          "provider": "Institute of Space and Astronautical Science",
+          "count": 2
+        },
+        {
+          "provider": "National Center of Space Research",
+          "count": 2
+        },
+        {
+          "provider": "European Launcher Development Organisation",
+          "count": 1
+        },
+        {
+          "provider": "Royal Aircraft Establishment",
+          "count": 1
+        },
+        {
+          "provider": "Seventh Ministry of Machine Building Industry",
+          "count": 1
+        }
+      ],
+      "isPartial": false
+    },
+    {
+      "year": 1971,
+      "totalLaunches": 135,
+      "byCountry": [
+        {
+          "country": "Unknown",
+          "count": 135
+        }
+      ],
+      "byProvider": [
+        {
+          "provider": "Soviet Space Program",
+          "count": 91
+        },
+        {
+          "provider": "United States Air Force",
+          "count": 28
+        },
+        {
+          "provider": "National Aeronautics and Space Administration",
+          "count": 6
+        },
+        {
+          "provider": "National Center of Space Research",
+          "count": 3
+        },
+        {
+          "provider": "Institute of Space and Astronautical Science",
+          "count": 2
+        },
+        {
+          "provider": "European Launcher Development Organisation",
+          "count": 1
+        },
+        {
+          "provider": "Italian Space Agency",
+          "count": 1
+        },
+        {
+          "provider": "Royal Aircraft Establishment",
+          "count": 1
+        },
+        {
+          "provider": "Science and Engineering Research Council",
+          "count": 1
+        },
+        {
+          "provider": "Seventh Ministry of Machine Building Industry",
+          "count": 1
+        }
+      ],
+      "isPartial": false
+    },
+    {
+      "year": 1972,
+      "totalLaunches": 20,
+      "byCountry": [
+        {
+          "country": "Unknown",
+          "count": 20
+        }
+      ],
+      "byProvider": [
+        {
+          "provider": "Soviet Space Program",
+          "count": 11
+        },
+        {
+          "provider": "United States Air Force",
+          "count": 9
+        }
+      ],
+      "isPartial": false
+    }
+  ]
+}
